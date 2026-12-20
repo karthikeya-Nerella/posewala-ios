@@ -11,6 +11,24 @@ jobs:
         run: brew install xcodegen
       - name: Unpack clay assets (500 PNGs)
         run: unzip -oq posewala-clay-assets.zip
+      - name: Generate asset catalog Contents.json
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, glob
+          root='PoseWala/Assets.xcassets'
+          os.makedirs(root, exist_ok=True)
+          with open(os.path.join(root,'Contents.json'),'w') as f: json.dump({"info":{"author":"xcode","version":1}},f)
+          for d in glob.glob(root+'/*.imageset'):
+              pngs=[os.path.basename(x) for x in glob.glob(d+'/*.png')]
+              if pngs:
+                  data={"images":[{"filename":pngs[0],"idiom":"universal","scale":"1x"}],"info":{"author":"xcode","version":1}}
+                  with open(os.path.join(d,'Contents.json'),'w') as f: json.dump(data,f)
+          icon=os.path.join(root,'AppIcon.appiconset')
+          if os.path.isdir(icon):
+              data={"images":[{"filename":"AppIcon1024.png","idiom":"iphone","scale":"1x","size":"1024x1024"},{"filename":"AppIcon1024.png","idiom":"ios-marketing","scale":"1x","size":"1024x1024"}],"info":{"author":"xcode","version":1}}
+              with open(os.path.join(icon,'Contents.json'),'w') as f: json.dump(data,f)
+          print('contents generated', len(glob.glob(root+'/*.imageset')))
+          PYEOF
       - name: Generate project
         run: xcodegen generate
       - name: Build (unsigned)
