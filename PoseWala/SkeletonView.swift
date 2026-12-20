@@ -11,7 +11,8 @@ struct SkeletonView: View {
         Canvas { context, size in
             let scale = min(size.width, size.height)
             func pt(_ j: Joint) -> CGPoint {
-                CGPoint(x: figure[j].x * size.width, y: figure[j].y * size.height)
+                let p = figure[j] ?? CGPoint(x: 0.5, y: 0.5)
+                return CGPoint(x: p.x * size.width, y: p.y * size.height)
             }
             // Torso: filled clay shape
             var torso = Path()
@@ -31,7 +32,7 @@ struct SkeletonView: View {
                 (0.040, Color.white.opacity(0.55), -0.018),
             ]
             for (width, color, offset) in passes {
-                for (a, b) in Figure.bones {
+                for (a, b) in Joint.bones {
                     var line = Path()
                     line.move(to: CGPoint(x: pt(a).x + offset * scale, y: pt(a).y))
                     line.addLine(to: CGPoint(x: pt(b).x + offset * scale, y: pt(b).y))

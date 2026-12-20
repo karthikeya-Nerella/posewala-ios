@@ -3,6 +3,8 @@ import Foundation
 
 // MARK: - Model
 
+typealias Figure = [Joint: CGPoint]
+
 enum Joint: String, CaseIterable, Hashable {
     case head, neck
     case leftShoulder, leftElbow, leftWrist

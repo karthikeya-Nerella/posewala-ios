@@ -124,8 +124,8 @@ struct StudioView: View {
         }
     }
 
-    private func apply(_ filter: CIFilter & CIColorEffect, to image: CIImage) -> CIImage {
-        filter.inputImage = image
+    private func apply(_ filter: CIFilter, to image: CIImage) -> CIImage {
+        filter.setValue(image, forKey: kCIInputImageKey)
         return filter.outputImage ?? image
     }
 }
